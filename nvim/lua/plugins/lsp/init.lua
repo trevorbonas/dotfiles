@@ -10,7 +10,6 @@ return {
                 ensure_installed = {
                     'clangd',
                     'cssls',
-                    'emmet_ls',
                     'gopls',
                     'html',
                     'intelephense',
@@ -20,9 +19,8 @@ return {
                     'lua_ls',
                     'basedpyright',
                     'rust_analyzer',
-                    'tailwindcss',
+                    'terraformls',
                     'texlab',
-                    'tinymist',
                     'ts_ls',
                     'yamlls',
                 },
@@ -31,8 +29,6 @@ return {
             -- │ LSPCONFIG │
             -- ╰───────────╯
             local lspconfig = vim.lsp.config
-
-            local lsp_defaults = lspconfig.util.default_config
 
             -- ╭────────────────────╮
             -- │ DIAGNOSTIC KEYMAPS │
@@ -195,7 +191,7 @@ return {
             local runtime_path = vim.split(package.path, ';')
             table.insert(runtime_path, 'lua/?.lua')
             table.insert(runtime_path, 'lua/?/init.lua')
-            lspconfig.lua_ls.setup({
+            lspconfig('lua_ls', {
                 capabilities = capabilities,
                 on_init = function(client)
                     local path = client.workspace_folders[1].name
@@ -233,7 +229,7 @@ return {
             -- ╭───────────────────╮
             -- │ JAVASCRIPT SERVER │
             -- ╰───────────────────╯
-            lspconfig.ts_ls.setup({
+            lspconfig('ts_ls', {
                 capabilities = capabilities,
                 init_options = {
                     plugins = {
@@ -259,21 +255,14 @@ return {
             -- ╭──────────────╮
             -- │ C/C++ SERVER │
             -- ╰──────────────╯
-            lspconfig.clangd.setup({
-                capabilities = capabilities,
-            })
-
-            -- ╭───────────────────────╮
-            -- │ EMMET LANGUAGE SERVER │
-            -- ╰───────────────────────╯
-            lspconfig.emmet_language_server.setup({
+            lspconfig('clangd', {
                 capabilities = capabilities,
             })
 
             -- ╭────────────╮
             -- │ CSS SERVER │
             -- ╰────────────╯
-            lspconfig.cssls.setup({
+            lspconfig('cssls', {
                 capabilities = capabilities,
                 settings = {
                     css = {
@@ -284,38 +273,10 @@ return {
                 },
             })
 
-            -- ╭─────────────────╮
-            -- │ TAILWIND SERVER │
-            -- ╰─────────────────╯
-            lspconfig.tailwindcss.setup({
-                capabilities = capabilities,
-                settings = {
-                    tailwindCSS = {
-                        classAttributes = { 'class', 'className', 'class:list', 'classList', 'ngClass' },
-                        includeLanguages = {
-                            eelixir = 'html-eex',
-                            eruby = 'erb',
-                            htmlangular = 'html',
-                            templ = 'html',
-                        },
-                        lint = {
-                            cssConflict = 'warning',
-                            invalidApply = 'error',
-                            invalidConfigPath = 'error',
-                            invalidScreen = 'error',
-                            invalidTailwindDirective = 'error',
-                            invalidVariant = 'error',
-                            recommendedVariantOrder = 'warning',
-                        },
-                        validate = true,
-                    },
-                },
-            })
-
             -- ╭─────────────╮
             -- │ JSON SERVER │
             -- ╰─────────────╯
-            lspconfig.jsonls.setup({
+            lspconfig('jsonls', {
                 capabilities = capabilities,
                 filetypes = { 'json', 'jsonc' },
                 init_options = {
@@ -326,7 +287,7 @@ return {
             -- ╭─────────────╮
             -- │ HTML SERVER │
             -- ╰─────────────╯
-            lspconfig.html.setup({
+            lspconfig('html', {
                 capabilities = capabilities,
                 settigns = {
                     css = {
@@ -340,7 +301,7 @@ return {
             -- ╭─────────────╮
             -- │ LTEX SERVER │
             -- ╰─────────────╯
-            lspconfig.ltex.setup({
+            lspconfig('ltex', {
                 capabilities = capabilities,
                 filetypes = { 'bibtex', 'markdown', 'latex', 'tex' },
                 settings = {
@@ -350,10 +311,20 @@ return {
                 },
             })
 
+            -- ╭──────────────────╮
+            -- │ TERRAFORM SERVER │
+            -- ╰──────────────────╯
+
+            lspconfig('terraformls', {
+                capabilities = capabilities,
+                filetypes = { 'terraform', 'hcl' },
+                settings = {},
+            })
+
             -- ╭───────────────╮
             -- │ TEXLAB SERVER │
             -- ╰───────────────╯
-            lspconfig.texlab.setup({
+            lspconfig('texlab', {
                 capabilities = capabilities,
                 settings = {
                     texlab = {
@@ -385,21 +356,21 @@ return {
             -- ╭────────────╮
             -- │ PHP SERVER │
             -- ╰────────────╯
-            lspconfig.intelephense.setup({
+            lspconfig('intelephense', {
                 capabilities = capabilities,
             })
 
             -- ╭─────────────╮
             -- │ JAVA SERVER │
             -- ╰─────────────╯
-            lspconfig.jdtls.setup({
+            lspconfig('jdtls', {
                 capabilities = capabilities,
             })
 
             -- ╭─────────────╮
             -- │ YAML SERVER │
             -- ╰─────────────╯
-            lspconfig.yamlls.setup({
+            lspconfig('yamlls', {
                 capabilities = capabilities,
                 settings = {
                     yaml = {
@@ -427,23 +398,9 @@ return {
             -- ╭─────────────╮
             -- │ RUST SERVER │
             -- ╰─────────────╯
-            vim.lsp.config('rust_analyzer', {
+            lspconfig('rust_analyzer', {
                 settings = {
                     ['rust-analyzer'] = {},
-                },
-            })
-
-            -- ╭──────────────╮
-            -- │ TYPST SERVER │
-            -- ╰──────────────╯
-            lspconfig.tinymist.setup({
-                capabilities = capabilities,
-                single_file_support = true,
-                root_dir = function()
-                    return vim.fn.getcwd()
-                end,
-                settings = {
-                    formatterMode = 'typstyle',
                 },
             })
         end,
