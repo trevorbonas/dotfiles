@@ -91,7 +91,7 @@ return {
                     -- ╭─────────────╮
                     -- │ INLAY HINTS │
                     -- ╰─────────────╯
-                    if client.server_capabilities.inlayHintProvider then
+                    if client ~= nil and client.server_capabilities.inlayHintProvider then
                         vim.lsp.inlay_hint.enable(true)
                     else
                         vim.lsp.inlay_hint.enable(false)
@@ -289,7 +289,7 @@ return {
             -- ╰─────────────╯
             lspconfig('html', {
                 capabilities = capabilities,
-                settigns = {
+                settings = {
                     css = {
                         lint = {
                             validProperties = {},
