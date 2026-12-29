@@ -29,7 +29,8 @@ return {
         dashboard.button("h", "▲ Recent Files", ":FzfLua oldfiles<CR>"),
         dashboard.button("f", "τ Find Text", ":FzfLua grep_project<CR>"),
         dashboard.button("c", "Ω Configuration", ":e $MYVIMRC<CR>"),
-        dashboard.button("z", "Σ Lazy", ":Lazy<CR>"),
+        dashboard.button("l", "Σ Lazy", ":Lazy<CR>"),
+        dashboard.button("m", "M Mason", ":Mason<CR>"),
         dashboard.button("q", "x Quit Neovim", ":qa!<CR>"),
       }
 
